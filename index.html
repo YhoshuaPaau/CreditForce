@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreditForce - CreditNova Tech</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo CreditNova Tech" width="150">
+        <h1>CreditForce: Simulador de Créditos</h1>
+        <p>Eslogan: Despierta la Fuerza en tus Finanzas</p>
+    </header>
+    <section id="dashboard">
+        <h2>Dashboard de Simulación de Crédito</h2>
+        <form id="input-form">
+            <label>Ingresos Mensuales (Q):</label><input type="number" id="ingresos"><br>
+            <label>Trabajo Fijo:</label>
+            <select id="trabajo_fijo" onchange="actualizarDedicacion()">
+                <option value="si">Si</option>
+                <option value="no">No</option>
+            </select><br>
+            <label>A qué se Dedica:</label>
+            <select id="dedicacion">
+                <!-- Opciones se llenan dinámicamente -->
+            </select><br>
+            <label>Tipo de Crédito:</label>
+            <select id="tipo_credito" onchange="actualizarCredito()">
+                <option value="fiduciario">Fiduciario</option>
+                <option value="agricola">Agrícola</option>
+                <option value="compra_venta">Compra Venta</option>
+                <option value="personal">Personal</option>
+                <option value="vehicular">Vehicular</option>
+                <option value="hipotecario">Hipotecario</option>
+            </select><br>
+            <label>Destino del Crédito:</label>
+            <select id="destino">
+                <!-- Opciones se llenan dinámicamente -->
+            </select><br>
+            <label>Monto Mínimo/Máximo (Q):</label><input type="text" id="monto_rango" readonly><br>
+            <label>Monto Solicitado (Q):</label><input type="number" id="monto"><br>
+            <label>Plazo (meses):</label>
+            <select id="plazo">
+                <!-- Opciones se llenan dinámicamente -->
+            </select><br>
+            <label>Garantía:</label>
+            <select id="garantia">
+                <option value="hipoteca">Hipoteca</option>
+                <option value="prendaria">Prendaria</option>
+                <option value="mixta">Mixta</option>
+            </select><br>
+            <label>Ubicación (Municipio en Alta Verapaz):</label>
+            <select id="ubicacion" onchange="actualizarRiesgo()">
+                <option value="Cobán">Cobán</option>
+                <option value="Santa Cruz Verapaz">Santa Cruz Verapaz</option>
+                <option value="San Cristóbal Verapaz">San Cristóbal Verapaz</option>
+                <option value="Tactic">Tactic</option>
+                <option value="Tamahú">Tamahú</option>
+                <option value="Tucurú">Tucurú</option>
+                <option value="Panzós">Panzós</option>
+                <option value="Senahú">Senahú</option>
+                <option value="San Pedro Carchá">San Pedro Carchá</option>
+                <option value="San Juan Chamelco">San Juan Chamelco</option>
+                <option value="Lanquín">Lanquín</option>
+                <option value="Cahabón">Cahabón</option>
+                <option value="Chisec">Chisec</option>
+                <option value="Chahal">Chahal</option>
+                <option value="Fray Bartolomé de las Casas">Fray Bartolomé de las Casas</option>
+                <option value="Santa Catalina La Tinta">Santa Catalina La Tinta</option>
+                <option value="Raxruhá">Raxruhá</option>
+            </select><br>
+            <label>Riesgo Local (% ajuste):</label><input type="number" id="riesgo" readonly><br>
+            <button type="button" onclick="simularCredito()">Simular Crédito</button>
+        </form>
+        <div id="resultado"></div>
+        <canvas id="grafico" width="400" height="200"></canvas>
+        <p id="grafica-explicacion" style="display:none;">La gráfica muestra pagos acumulados por mes. Útil para el usuario entender costo total; para el banco, analizar riesgo.</p>
+    </section>
+    <div id="chat-bubble" onclick="toggleChat()">💬</div>
+    <div id="chat-window" style="display: none;">
+        <span id="chat-close" onclick="toggleChat()">X</span>
+        <h2>Chatbot IA de Ayuda</h2>
+        <div id="chat-messages"></div>
+        <input type="text" id="chat-input" placeholder="Pregunta sobre créditos...">
+        <button onclick="sendMessage()">Enviar</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
